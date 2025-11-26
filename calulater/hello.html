@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Neon Calculator</title>
+
+<style>
+    body {
+        background: #d4d6de;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Poppins", sans-serif;
+    }
+
+    .calculator {
+        background: #01082b;
+        padding: 25px;
+        border-radius: 25px;
+        box-shadow: 0 0 40px #e8ebf7(0, 0, 0, 0.6);
+    }
+
+    #display {
+        width: 100%;
+        height: 70px;
+        font-size: 40px;
+        text-align: right;
+        padding: 15px;
+        background: #0f1320;
+        color: #e8ebf7;
+        border: none;
+        border-radius: 15px;
+        margin-bottom: 20px;
+        box-shadow: inset 0 0 15px rgba(58, 155, 90, 0.6);
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(4, 80px);
+        grid-gap: 15px;
+    }
+
+    button {
+        height: 70px;
+        font-size: 28px;
+        border: none;
+        border-radius: 18px;
+        color: #dfe6ff;
+        background: #1a1f2c;
+        cursor: pointer;
+        transition: 0.2s;
+        box-shadow: 0px 0px 10px rgba(0,0,0,0.7);
+    }
+
+    button:hover {
+        transform: scale(1.07);
+    }
+
+    /* Number buttons glow (blue) */
+    .num {
+        box-shadow: 0 0 12px #3a5cff;
+        text-shadow: 0 0 8px #3a5cff;
+    }
+
+    /* Operators glow (orange) */
+    .op {
+        box-shadow: 0 0 12px #ff7b29;
+        text-shadow: 0 0 8px #ff7b29;
+        color: #ffcf9b;
+    }
+
+    /* Clear button glow (pink) */
+    .clear {
+        box-shadow: 0 0 12px #ff2fa6;
+        text-shadow: 0 0 8px #ff2fa6;
+        color: #ff92d1;
+    }
+
+    /* Equal button glow (green) */
+    .equal {
+        box-shadow: 0 0 12px #2cff7a;
+        text-shadow: 0 0 8px #2cff7a;
+        color: #a9fcd4;
+    }
+
+    /* Make 0 bigger */
+    .zero {
+        grid-column: span 2;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+    <input type="text" id="display" disabled>
+
+    <div class="grid">
+        <button class="num" onclick="press('7')">7</button>
+        <button class="num" onclick="press('8')">8</button>
+        <button class="num" onclick="press('9')">9</button>
+        <button class="op" onclick="press('+')">+</button>
+
+        <button class="num" onclick="press('4')">4</button>
+        <button class="num" onclick="press('5')">5</button>
+        <button class="num" onclick="press('6')">6</button>
+        <button class="op" onclick="press('*')">×</button>
+
+        <button class="num" onclick="press('1')">1</button>
+        <button class="num" onclick="press('2')">2</button>
+        <button class="num" onclick="press('3')">3</button>
+        <button class="op" onclick="press('-')">−</button>
+
+        <button class="num zero" onclick="press('0')">0</button>
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button class="equal" onclick="calculate()">=</button>
+        <button class="op" onclick="press('/')">÷</button>
+    </div>
+
+</div>
+
+<script>
+    function press(value) {
+        document.getElementById("display").value += value;
+    }
+
+    function clearDisplay() {
+        document.getElementById("display").value = "";
+    }
+
+    function calculate() {
+        try {
+            let res = eval(document.getElementById("display").value);
+            document.getElementById("display").value = res;
+        } catch {
+            document.getElementById("display").value = "Error";
+        }
+    }
+</script>
+
+</body>
+</html>
